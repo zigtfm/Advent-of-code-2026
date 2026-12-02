@@ -7,10 +7,10 @@ public class Problem
 {
     string Day;
     int[]? Tests;
-    Func<List<int>, int> Solution;
+    Func<string, int> Solution;
     string DataPath = GetDataPath();
 
-    public Problem(string day, int[]? tests, Func<List<int>, int> solution)
+    public Problem(string day, int[]? tests, Func<string, int> solution)
     {
         Day = day;
         Tests = tests;
@@ -40,15 +40,7 @@ public class Problem
         return content;
     }
 
-    List<int> ConvertInput(string input)
-    {
-        return input
-            .Split("\n", StringSplitOptions.RemoveEmptyEntries)
-            .Select(x => int.Parse(x))
-            .ToList();
-    }
-
-    async Task<List<int>> GetInput()
+    async Task<string> GetInput()
     {
         string path = $"{DataPath}/inputs/{Day}.txt";
 
@@ -60,15 +52,15 @@ public class Problem
 
         string input = File.ReadAllText(path);
 
-        return ConvertInput(input);
+        return input;
     }
 
-    List<int> GetTestInput()
+    string GetTestInput()
     {
         string path  = $"{DataPath}/tests/{Day}.txt";
 
         string input = File.ReadAllText(path);
-        return ConvertInput(input);
+        return input;
     }
 
     public void Test()

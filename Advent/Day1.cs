@@ -1,4 +1,12 @@
 public static class Day1 {
+    public static List<int> ConvertInput(string input)
+    {
+        return input
+            .Split("\n", StringSplitOptions.RemoveEmptyEntries)
+            .Select(x => int.Parse(x))
+            .ToList();
+    }
+
     ///
     /// Count IDs in the list.
     ///
@@ -35,8 +43,9 @@ public static class Day1 {
     ///
     /// Identify the three most common IDs in the list.
     ///
-    public static int SolutionA(List<int> input)
+    public static int SolutionA(string _input)
     {
+        var input = ConvertInput(_input);
         var count = countIds(input);
         var result = 1;
 
@@ -52,8 +61,9 @@ public static class Day1 {
     ///
     /// Identify the three least common IDs in the list.
     ///
-    public static int SolutionB(List<int> input)
+    public static int SolutionB(string _input)
     {
+        var input = ConvertInput(_input);
         var count = countIds(input);
         var result = 1;
 
