@@ -70,7 +70,7 @@ public class Problem
         var testInput = GetTestInput();
         foreach (var test in Tests)
         {
-            var solution  = Solution(testInput);
+            var solution = Solution(testInput);
             Debug.Assert(solution == test, "Solution is incorrect");
         }
     }
@@ -99,6 +99,7 @@ public class Problem
         }
 
         var elapsedTime = Stopwatch.GetElapsedTime(time);
-        Console.WriteLine($"{elapsedTime.Microseconds} usec");
+        Console.WriteLine($"TOTAL\t{elapsedTime.Microseconds} usec");
+        Console.WriteLine($"SINGL\t{elapsedTime.Microseconds / samples} usec");
     }
 }
