@@ -2,3 +2,5 @@
 secret
 obj
 bin
+BenchmarkDotNet.Artifacts
+*.log
