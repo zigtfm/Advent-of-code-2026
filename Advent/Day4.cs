@@ -1,21 +1,5 @@
- using System.Diagnostics;
-using System.IO.Pipelines;
-
 public static class Day4
 {
-    public static int Int(char x) => x switch
-    {
-        '?' => 0,
-        'o' => 1,
-        'y' => 2,
-        'g' => 3,
-        'b' => 4,
-        'v' => 5,
-        'r' => 6,
-        _ => throw new UnreachableException(),
-    };
-
-
     public static bool ChunkBitwise(string input, int chunkSize)
     {
         var padding = input.Length - input.Length % chunkSize + chunkSize;
@@ -30,8 +14,6 @@ public static class Day4
         {
             ReadOnlySpan<char> chk = span.Slice(i, chunkSize);
 
-            // Debugger.Break();
-            // Bitwise or
 
             for (int j = 0; j < acc.Length; j++)
             {
@@ -43,38 +25,18 @@ public static class Day4
                 }
                 else
                 {
-                    // Console.WriteLine("Exited : false");
                     return false;
                 }
             }
 
         }
 
-        // Console.WriteLine("Exited : true");
         return true;
-    }
-
-
-    public static bool IsZero(char[] chars)
-    {
-        return !chars.AsSpan().ContainsAnyExcept('\0');
     }
 
     public static bool IsZero(string chars)
     {
         return !chars.AsSpan().ContainsAnyExcept('\0');
-    }
-
-    public static char[] BitwiseAndString(ReadOnlySpan<char> s1, ReadOnlySpan<char> s2)
-    {
-        char[] result = new char[s1.Length];
-
-        for (int i = 0; i < s1.Length; i++)
-        {
-            result[i] = (char)(s1[i] & s2[i]);
-        }
-
-        return result;
     }
 
     public static int SolveBarcode(string input)
