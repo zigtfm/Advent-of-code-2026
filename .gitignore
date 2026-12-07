@@ -4,3 +4,7 @@ obj
 bin
 BenchmarkDotNet.Artifacts
 *.log
+.godot
+.mono
+icon.svg
+icon.svg.import

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dtj5i8njgsmkf"]
+
+[ext_resource type="Script" uid="uid://bvu5m2xx32mp0" path="res://Visualize.cs" id="1_ig7tw"]
+
+[node name="Node" type="Node2D" unique_id=2025933802]
+script = ExtResource("1_ig7tw")

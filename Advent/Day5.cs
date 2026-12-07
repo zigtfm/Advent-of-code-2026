@@ -25,7 +25,7 @@ public static class Day5
             }
         }
         switch (instruction)
-        { // 2, 3, 6, 9
+        {
             case 0: // empty
                 throw new UnreachableException();
 
@@ -123,7 +123,7 @@ public static class Day5
         // [/3] [*9] [1->9] [*6] [bksp] [oct] [3] [0->9] [6]
 
         int choices = 10;
-        int amount  = 3;
+        int amount = 3;
         int combinations = (int)Math.Pow(choices, 3);
 
         var values = new HashSet<int>();
@@ -153,7 +153,7 @@ public static class Day5
     public static int SolutionBEasy(string _input)
     {
         var values = new HashSet<int> { 0 };
-        var que    = new Queue  <int> (   );
+        var que = new Queue<int>();
 
         que.Enqueue(0);
 
@@ -166,7 +166,7 @@ public static class Day5
                 var newValue = SimulateInt(value, inst);
 
                 if (newValue <= 9999
-                &&  values.Add(newValue))
+                && values.Add(newValue))
                 {
                     que.Enqueue(newValue);
                 }

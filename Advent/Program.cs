@@ -6,13 +6,13 @@ using Advent;
 bool perf = false;
 
 
-Problem problemB = new Problem(
-	day: "5",
+Problem problem = new Problem(
+	day: "6",
 	tests: null,
-	solution: Day5.SolutionBEasy
+	solution: Day6.Solution
 );
 
-await problemB.Solve();
+await problem.Solve();
 
 
 
