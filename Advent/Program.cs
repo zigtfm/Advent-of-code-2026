@@ -7,9 +7,9 @@ bool perf = false;
 
 
 Problem problem = new Problem(
-	day: "6",
+	day: "7",
 	tests: null,
-	solution: Day6.Solution
+	solution: Day7.SolutionA
 );
 
 await problem.Solve();
